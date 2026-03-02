@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Billing Page</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background: #fff;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            border: 1px solid #000;
+            padding: 30px;
+        }
+        h1 {
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+        .form-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .form-row label {
+            width: 150px;
+            text-align: right;
+            padding-right: 15px;
+            font-size: 14px;
+        }
+        .form-row input {
+            padding: 8px 12px;
+            border: 1px solid #000;
+            font-size: 14px;
+        }
+        .email-input {
+            width: 200px;
+        }
+        .bill-section {
+            margin: 30px 0;
+        }
+        .bill-section-header {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        .bill-section-header label {
+            width: 150px;
+            text-align: right;
+            padding-right: 15px;
+            font-size: 14px;
+        }
+        .add-new-btn {
+            background: #4a4a4a;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-left: auto;
+        }
+        .add-new-btn:hover {
+            background: #333;
+        }
+        .product-rows {
+            margin-left: 150px;
+        }
+        .product-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+        .product-row input {
+            padding: 8px 12px;
+            border: 1px solid #000;
+            font-size: 14px;
+            width: 150px;
+            text-align: center;
+        }
+        .product-row input::placeholder {
+            text-align: center;
+        }
+        .remove-btn {
+            background: none;
+            border: none;
+            color: #999;
+            cursor: pointer;
+            font-size: 18px;
+            padding: 0 5px;
+        }
+        .remove-btn:hover {
+            color: #f00;
+        }
+        .separator {
+            border-top: 1px solid #000;
+            margin: 30px 0;
+        }
+        .denominations-section {
+            margin: 30px 0;
+        }
+        .denominations-section > label {
+            display: block;
+            margin-bottom: 15px;
+            font-size: 14px;
+            margin-left: 50px;
+        }
+        .denom-rows {
+            margin-left: 150px;
+        }
+        .denom-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            gap: 15px;
+        }
+        .denom-row span {
+            width: 50px;
+            text-align: right;
+            font-size: 14px;
+        }
+        .denom-row input {
+            padding: 8px 12px;
+            border: 1px solid #000;
+            font-size: 14px;
+            width: 100px;
+            text-align: center;
+        }
+        .cash-paid-row {
+            display: flex;
+            align-items: center;
+            margin: 30px 0;
+        }
+        .cash-paid-row label {
+            font-size: 14px;
+            margin-right: 15px;
+        }
+        .cash-paid-row input {
+            padding: 8px 12px;
+            border: 1px solid #000;
+            font-size: 14px;
+            width: 200px;
+            text-align: center;
+        }
+        .buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        .cancel-btn {
+            background: white;
+            border: 1px solid #000;
+            padding: 10px 25px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .cancel-btn:hover {
+            background: #f5f5f5;
+        }
+        .generate-btn {
+            background: white;
+            border: 1px solid #4CAF50;
+            color: #4CAF50;
+            padding: 10px 25px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .generate-btn:hover {
+            background: #e8f5e9;
+        }
+        .error-message {
+            background: #ffebee;
+            border: 1px solid #f44336;
+            color: #c62828;
+            padding: 10px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        /* Page 2 - Bill Result Styles */
+        .bill-result {
+            display: none;
+        }
+        .customer-info {
+            margin: 20px 0 30px 0;
+        }
+        .customer-info label {
+            font-size: 14px;
+        }
+        .customer-info span {
+            font-size: 14px;
+            margin-left: 10px;
+        }
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 12px;
+        }
+        .items-table th {
+            background: #f5f5f5;
+            border: 1px solid #000;
+            padding: 8px;
+            text-align: center;
+            font-weight: normal;
+        }
+        .items-table td {
+            border: 1px solid #000;
+            padding: 8px;
+            text-align: center;
+        }
+        .bill-section-label {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .totals-section {
+            margin: 30px 0;
+            text-align: right;
+        }
+        .totals-row {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        .totals-row label {
+            margin-right: 20px;
+        }
+        .totals-row span {
+            width: 100px;
+            text-align: right;
+        }
+        .balance-denom-section {
+            margin: 30px 0;
+            text-align: center;
+        }
+        .balance-denom-section h3 {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .balance-denom-list {
+            display: inline-block;
+            text-align: right;
+        }
+        .balance-denom-item {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        .hidden {
+            display: none !important;
+        }
+
+        /* Purchase History Styles */
+        .history-toggle-btn {
+            background: #2196F3;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .history-toggle-btn:hover {
+            background: #1976D2;
+        }
+        .purchase-history-section {
+            display: none;
+            margin-bottom: 30px;
+        }
+        .history-search {
+            margin-bottom: 20px;
+        }
+        .history-search input {
+            padding: 8px 12px;
+            border: 1px solid #000;
+            font-size: 14px;
+            width: 300px;
+            margin-right: 10px;
+        }
+        .history-search button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .history-search button:hover {
+            background: #45a049;
+        }
+        .purchase-list {
+            border: 1px solid #ddd;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+        .purchase-item {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .purchase-item:hover {
+            background: #f5f5f5;
+        }
+        .purchase-item.selected {
+            background: #e3f2fd;
+        }
+        .purchase-item-left {
+            flex: 1;
+        }
+        .purchase-item-invoice {
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+        .purchase-item-date {
+            font-size: 12px;
+            color: #666;
+        }
+        .purchase-item-amount {
+            font-size: 14px;
+            font-weight: bold;
+            color: #2196F3;
+        }
+        .purchase-detail {
+            display: none;
+            border: 1px solid #000;
+            padding: 20px;
+        }
+        .back-btn {
+            background: #666;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .back-btn:hover {
+            background: #555;
+        }
+        .no-purchases {
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Billing Page</h1>
+
+        <div id="error-message" class="error-message"></div>
+
+        <!-- Purchase History Toggle -->
+        <button type="button" class="history-toggle-btn" onclick="togglePurchaseHistory()">View Purchase History</button>
+
+        <!-- Purchase History Section -->
+        <div id="purchase-history-section" class="purchase-history-section">
+            <div class="history-search">
+                <input type="email" id="history-email" placeholder="Enter customer email">
+                <button onclick="searchPurchaseHistory()">Search</button>
+            </div>
+
+            <div id="purchase-list" class="purchase-list">
+                <div class="no-purchases">Enter a customer email to view purchase history</div>
+            </div>
+
+            <div id="purchase-detail" class="purchase-detail">
+                <button type="button" class="back-btn" onclick="backToPurchaseList()">← Back to List</button>
+
+                <div class="customer-info">
+                    <label>Invoice Number:</label>
+                    <span id="detail-invoice"></span>
+                </div>
+                <div class="customer-info">
+                    <label>Customer Email:</label>
+                    <span id="detail-customer-email"></span>
+                </div>
+                <div class="customer-info">
+                    <label>Purchase Date:</label>
+                    <span id="detail-date"></span>
+                </div>
+
+                <div class="separator"></div>
+
+                <div class="bill-section-label">Items Purchased</div>
+                <table class="items-table">
+                    <thead>
+                        <tr>
+                            <th>Product Name</th>
+                            <th>Product ID</th>
+                            <th>Unit Price</th>
+                            <th>Quantity</th>
+                            <th>Tax %</th>
+                            <th>Tax Amount</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="detail-items-body">
+                    </tbody>
+                </table>
+
+                <div class="totals-section">
+                    <div class="totals-row">
+                        <label>Total price without tax:</label>
+                        <span id="detail-subtotal"></span>
+                    </div>
+                    <div class="totals-row">
+                        <label>Total tax payable:</label>
+                        <span id="detail-tax"></span>
+                    </div>
+                    <div class="totals-row">
+                        <label>Net price:</label>
+                        <span id="detail-net-price"></span>
+                    </div>
+                    <div class="totals-row">
+                        <label>Rounded net price:</label>
+                        <span id="detail-rounded-price"></span>
+                    </div>
+                    <div class="totals-row">
+                        <label>Cash paid:</label>
+                        <span id="detail-cash-paid"></span>
+                    </div>
+                    <div class="totals-row">
+                        <label>Balance payable:</label>
+                        <span id="detail-balance"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 1: Billing Form -->
+        <div id="billing-form-section">
+            <form id="billing-form">
+                <div class="form-row">
+                    <label>Customer Email</label>
+                    <input type="email" id="customer-email" class="email-input" placeholder="Email ID" required>
+                </div>
+                
+                <div class="bill-section">
+                    <div class="bill-section-header">
+                        <label>Bill section</label>
+                        <button type="button" class="add-new-btn" onclick="addProduct()">Add New</button>
+                    </div>
+                    <div class="product-rows" id="product-rows">
+                        <div class="product-row">
+                            <input type="text" class="product-id-input" placeholder="Product ID" required>
+                            <input type="number" class="quantity-input" placeholder="Quantity" min="1" value="" required>
+                            <button type="button" class="remove-btn" onclick="removeProduct(this)" style="visibility: hidden;">×</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="separator"></div>
+                
+                <div class="denominations-section">
+                    <label>Denominations</label>
+                    <div class="denom-rows">
+                        <div class="denom-row">
+                            <span>500</span>
+                            <input type="number" id="d500" class="denom-input" placeholder="Count" min="0">
+                        </div>
+                        <div class="denom-row">
+                            <span>100</span>
+                            <input type="number" id="d100" class="denom-input" placeholder="Count" min="0">
+                        </div>
+                        <div class="denom-row">
+                            <span>50</span>
+                            <input type="number" id="d50" class="denom-input" placeholder="Count" min="0">
+                        </div>
+                        <div class="denom-row">
+                            <span>20</span>
+                            <input type="number" id="d20" class="denom-input" placeholder="Count" min="0">
+                        </div>
+                        <div class="denom-row">
+                            <span>10</span>
+                            <input type="number" id="d10" class="denom-input" placeholder="Count" min="0">
+                        </div>
+                        <div class="denom-row">
+                            <span>5</span>
+                            <input type="number" id="d5" class="denom-input" placeholder="Count" min="0">
+                        </div>
+                        <div class="denom-row">
+                            <span>2</span>
+                            <input type="number" id="d2" class="denom-input" placeholder="Count" min="0">
+                        </div>
+                        <div class="denom-row">
+                            <span>1</span>
+                            <input type="number" id="d1" class="denom-input" placeholder="Count" min="0">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="cash-paid-row">
+                    <label>Cash paid by customer</label>
+                    <input type="number" id="cash-paid" placeholder="Amount" min="0" step="0.01" required>
+                </div>
+                
+                <div class="buttons">
+                    <button type="button" class="cancel-btn" onclick="resetForm()">Cancel</button>
+                    <button type="submit" class="generate-btn">Generate Bill</button>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Page 2: Bill Result -->
+        <div id="bill-result" class="bill-result">
+            <div class="customer-info">
+                <label>Customer Email</label>
+                <span id="result-email"></span>
+            </div>
+            
+            <div class="bill-section-label">Bill section</div>
+            <table class="items-table">
+                <thead>
+                    <tr>
+                        <th>Product ID</th>
+                        <th>Unit Price</th>
+                        <th>Quantity</th>
+                        <th>Purchase Price</th>
+                        <th>Tax % for item</th>
+                        <th>Tax payable for item</th>
+                        <th>Total price of the item</th>
+                    </tr>
+                </thead>
+                <tbody id="items-body">
+                </tbody>
+            </table>
+            
+            <div class="totals-section">
+                <div class="totals-row">
+                    <label>Total price without tax:</label>
+                    <span id="result-subtotal"></span>
+                </div>
+                <div class="totals-row">
+                    <label>Total tax payable:</label>
+                    <span id="result-tax"></span>
+                </div>
+                <div class="totals-row">
+                    <label>Net price of the purchased item:</label>
+                    <span id="result-net-price"></span>
+                </div>
+                <div class="totals-row">
+                    <label>Rounded down value of the purchased items net price:</label>
+                    <span id="result-rounded-price"></span>
+                </div>
+                <div class="totals-row">
+                    <label>Balance payable to the customer:</label>
+                    <span id="result-balance"></span>
+                </div>
+            </div>
+            
+            <div class="separator"></div>
+            
+            <div class="balance-denom-section">
+                <h3>Balance Denomination:</h3>
+                <div class="balance-denom-list" id="balance-denom-list">
+                </div>
+            </div>
+            
+            <div class="buttons">
+                <button type="button" class="generate-btn" onclick="resetForm()">New Bill</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function addProduct() {
+            const container = document.getElementById('product-rows');
+            const newRow = document.createElement('div');
+            newRow.className = 'product-row';
+            newRow.innerHTML = `
+                <input type="text" class="product-id-input" placeholder="Product ID" required>
+                <input type="number" class="quantity-input" placeholder="Quantity" min="1" value="" required>
+                <button type="button" class="remove-btn" onclick="removeProduct(this)">×</button>
+            `;
+            container.appendChild(newRow);
+        }
+        
+        function removeProduct(btn) {
+            btn.parentElement.remove();
+        }
+        
+        function resetForm() {
+            document.getElementById('billing-form').reset();
+            document.getElementById('billing-form-section').classList.remove('hidden');
+            document.getElementById('bill-result').style.display = 'none';
+            document.getElementById('error-message').style.display = 'none';
+            
+            // Reset to single product row
+            const container = document.getElementById('product-rows');
+            container.innerHTML = `
+                <div class="product-row">
+                    <input type="text" class="product-id-input" placeholder="Product ID" required>
+                    <input type="number" class="quantity-input" placeholder="Quantity" min="1" value="" required>
+                    <button type="button" class="remove-btn" onclick="removeProduct(this)" style="visibility: hidden;">×</button>
+                </div>
+            `;
+        }
+        
+        document.getElementById('billing-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const errorDiv = document.getElementById('error-message');
+            errorDiv.style.display = 'none';
+            
+            const customerEmail = document.getElementById('customer-email').value;
+            const cashPaid = parseFloat(document.getElementById('cash-paid').value) || 0;
+            
+            // Get shop denominations
+            const shopDenominations = {
+                d500: parseInt(document.getElementById('d500').value) || 0,
+                d100: parseInt(document.getElementById('d100').value) || 0,
+                d50: parseInt(document.getElementById('d50').value) || 0,
+                d20: parseInt(document.getElementById('d20').value) || 0,
+                d10: parseInt(document.getElementById('d10').value) || 0,
+                d5: parseInt(document.getElementById('d5').value) || 0,
+                d2: parseInt(document.getElementById('d2').value) || 0,
+                d1: parseInt(document.getElementById('d1').value) || 0
+            };
+            
+            if (cashPaid <= 0) {
+                errorDiv.textContent = 'Please enter the cash amount paid by customer';
+                errorDiv.style.display = 'block';
+                return;
+            }
+            
+            // Get products
+            const items = [];
+            const productRows = document.querySelectorAll('.product-row');
+            
+            for (const row of productRows) {
+                const productId = row.querySelector('.product-id-input').value.trim();
+                const quantity = parseInt(row.querySelector('.quantity-input').value) || 0;
+                
+                if (productId && quantity > 0) {
+                    items.push({
+                        product_id: productId,
+                        quantity: quantity
+                    });
+                }
+            }
+            
+            if (items.length === 0) {
+                errorDiv.textContent = 'Please add at least one product';
+                errorDiv.style.display = 'block';
+                return;
+            }
+            
+            const billingData = {
+                customer_email: customerEmail,
+                items: items,
+                cash_paid: cashPaid,
+                shop_denominations: shopDenominations
+            };
+            
+            try {
+                const response = await fetch('/api/billing/process', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(billingData)
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    document.getElementById('billing-form-section').classList.add('hidden');
+                    displayBill(data);
+                } else {
+                    errorDiv.textContent = data.detail || 'Error processing billing';
+                    errorDiv.style.display = 'block';
+                }
+            } catch (error) {
+                errorDiv.textContent = 'Network error: ' + error.message;
+                errorDiv.style.display = 'block';
+            }
+        });
+        
+        function displayBill(bill) {
+            // Set customer email
+            document.getElementById('result-email').textContent = bill.customer_email;
+            
+            // Set items table
+            const itemsBody = document.getElementById('items-body');
+            itemsBody.innerHTML = '';
+            
+            bill.items.forEach(item => {
+                const purchasePrice = (item.unit_price * item.quantity).toFixed(2);
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${item.product_id}</td>
+                    <td>${item.unit_price.toFixed(2)}</td>
+                    <td>${item.quantity}</td>
+                    <td>${purchasePrice}</td>
+                    <td>${item.tax_percentage}%</td>
+                    <td>${item.tax_amount.toFixed(2)}</td>
+                    <td>${item.total_amount.toFixed(2)}</td>
+                `;
+                itemsBody.appendChild(row);
+            });
+            
+            // Set totals
+            document.getElementById('result-subtotal').textContent = bill.total_price_without_tax.toFixed(2);
+            document.getElementById('result-tax').textContent = bill.total_tax_payable.toFixed(2);
+            document.getElementById('result-net-price').textContent = bill.net_price.toFixed(2);
+            document.getElementById('result-rounded-price').textContent = bill.rounded_net_price.toFixed(2);
+            document.getElementById('result-balance').textContent = bill.balance_payable.toFixed(2);
+            
+            // Set balance denominations
+            const denomList = document.getElementById('balance-denom-list');
+            denomList.innerHTML = '';
+            
+            if (bill.balance_denominations) {
+                const denomOrder = ['500', '100', '50', '20', '10', '5', '2', '1'];
+                denomOrder.forEach(denom => {
+                    const count = bill.balance_denominations[denom];
+                    if (count && count > 0) {
+                        const item = document.createElement('div');
+                        item.className = 'balance-denom-item';
+                        item.textContent = `${denom}: ${count}`;
+                        denomList.appendChild(item);
+                    }
+                });
+            }
+            
+            // Show bill result
+            document.getElementById('bill-result').style.display = 'block';
+        }
+
+        // Purchase History Functions
+        function togglePurchaseHistory() {
+            const historySection = document.getElementById('purchase-history-section');
+            const billingSection = document.getElementById('billing-form-section');
+            const billResult = document.getElementById('bill-result');
+
+            if (historySection.style.display === 'none' || historySection.style.display === '') {
+                historySection.style.display = 'block';
+                billingSection.style.display = 'none';
+                billResult.style.display = 'none';
+            } else {
+                historySection.style.display = 'none';
+                billingSection.style.display = 'block';
+            }
+        }
+
+        async function searchPurchaseHistory() {
+            const email = document.getElementById('history-email').value.trim();
+            const errorDiv = document.getElementById('error-message');
+            errorDiv.style.display = 'none';
+
+            if (!email) {
+                errorDiv.textContent = 'Please enter a customer email';
+                errorDiv.style.display = 'block';
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/billing/history/${encodeURIComponent(email)}`);
+                const purchases = await response.json();
+
+                if (response.ok) {
+                    displayPurchaseList(purchases);
+                } else {
+                    errorDiv.textContent = purchases.detail || 'Error fetching purchase history';
+                    errorDiv.style.display = 'block';
+                }
+            } catch (error) {
+                errorDiv.textContent = 'Network error: ' + error.message;
+                errorDiv.style.display = 'block';
+            }
+        }
+
+        function displayPurchaseList(purchases) {
+            const listContainer = document.getElementById('purchase-list');
+            listContainer.innerHTML = '';
+
+            if (purchases.length === 0) {
+                listContainer.innerHTML = '<div class="no-purchases">No purchases found for this customer</div>';
+                return;
+            }
+
+            purchases.forEach(purchase => {
+                const item = document.createElement('div');
+                item.className = 'purchase-item';
+                item.onclick = () => viewPurchaseDetail(purchase.id);
+
+                const date = new Date(purchase.created_at).toLocaleString();
+
+                item.innerHTML = `
+                    <div class="purchase-item-left">
+                        <div class="purchase-item-invoice">${purchase.invoice_number}</div>
+                        <div class="purchase-item-date">${date}</div>
+                    </div>
+                    <div class="purchase-item-amount">₹${purchase.rounded_net_price.toFixed(2)}</div>
+                `;
+
+                listContainer.appendChild(item);
+            });
+        }
+
+        async function viewPurchaseDetail(billId) {
+            const errorDiv = document.getElementById('error-message');
+            errorDiv.style.display = 'none';
+
+            try {
+                const response = await fetch(`/api/billing/history/detail/${billId}`);
+                const billDetail = await response.json();
+
+                if (response.ok) {
+                    showPurchaseDetail(billDetail);
+                } else {
+                    errorDiv.textContent = billDetail.detail || 'Error fetching purchase details';
+                    errorDiv.style.display = 'block';
+                }
+            } catch (error) {
+                errorDiv.textContent = 'Network error: ' + error.message;
+                errorDiv.style.display = 'block';
+            }
+        }
+
+        function showPurchaseDetail(bill) {
+            // Hide purchase list, show detail
+            document.getElementById('purchase-list').style.display = 'none';
+            document.getElementById('purchase-detail').style.display = 'block';
+
+            // Set header info
+            document.getElementById('detail-invoice').textContent = bill.invoice_number;
+            document.getElementById('detail-customer-email').textContent = bill.customer_email;
+            document.getElementById('detail-date').textContent = new Date(bill.created_at).toLocaleString();
+
+            // Set items table
+            const itemsBody = document.getElementById('detail-items-body');
+            itemsBody.innerHTML = '';
+
+            bill.items.forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${item.product_name}</td>
+                    <td>${item.product_id}</td>
+                    <td>₹${item.unit_price.toFixed(2)}</td>
+                    <td>${item.quantity}</td>
+                    <td>${item.tax_percentage}%</td>
+                    <td>₹${item.tax_amount.toFixed(2)}</td>
+                    <td>₹${item.total_amount.toFixed(2)}</td>
+                `;
+                itemsBody.appendChild(row);
+            });
+
+            // Set totals
+            document.getElementById('detail-subtotal').textContent = '₹' + bill.total_price_without_tax.toFixed(2);
+            document.getElementById('detail-tax').textContent = '₹' + bill.total_tax_payable.toFixed(2);
+            document.getElementById('detail-net-price').textContent = '₹' + bill.net_price.toFixed(2);
+            document.getElementById('detail-rounded-price').textContent = '₹' + bill.rounded_net_price.toFixed(2);
+            document.getElementById('detail-cash-paid').textContent = '₹' + bill.cash_paid.toFixed(2);
+            document.getElementById('detail-balance').textContent = '₹' + bill.balance_payable.toFixed(2);
+        }
+
+        function backToPurchaseList() {
+            document.getElementById('purchase-list').style.display = 'block';
+            document.getElementById('purchase-detail').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

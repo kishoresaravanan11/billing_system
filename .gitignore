@@ -1,0 +1,28 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.env
+.venv
+*.db
+*.sqlite3
+.DS_Store
+.idea/
+.vscode/
+*.log
+
+# Test coverage
+htmlcov/
+.coverage
+.pytest_cache/
+
+# Config files with sensitive data (keep templates only)
+config/serverlocal.cfg
+config/serverdev.cfg
+config/serverqa.cfg
+config/serverstg.cfg
+config/serverprod.cfg
